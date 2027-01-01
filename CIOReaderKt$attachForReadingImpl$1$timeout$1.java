@@ -1,0 +1,51 @@
+package io.ktor.network.sockets;
+
+import defpackage.j2b;
+import defpackage.m55;
+import io.ktor.utils.io.ByteChannel;
+import io.ktor.utils.io.ByteWriteChannelOperationsKt;
+import java.net.SocketTimeoutException;
+import kotlin.Metadata;
+import kotlin.Unit;
+import kotlin.b;
+import kotlin.coroutines.Continuation;
+import kotlin.coroutines.jvm.internal.DebugMetadata;
+import kotlin.coroutines.jvm.internal.SuspendLambda;
+import kotlin.jvm.functions.Function1;
+
+/* JADX INFO: compiled from: r8-map-id-bd4a31892fbdbe939c4ebab33a50183a3f883141f91cae5a3481bba362052f54 */
+/* JADX INFO: loaded from: classes9.dex */
+@Metadata(d1 = {"\u0000\u0006\n\u0000\n\u0002\u0010\u0002\u0010\u0000\u001a\u00020\u0001H\n"}, d2 = {"<anonymous>", ""}, k = 3, mv = {2, 1, 0}, xi = 48)
+@DebugMetadata(c = "io.ktor.network.sockets.CIOReaderKt$attachForReadingImpl$1$timeout$1", f = "CIOReader.kt", i = {}, l = {}, m = "invokeSuspend", n = {}, s = {})
+public final class CIOReaderKt$attachForReadingImpl$1$timeout$1 extends SuspendLambda implements Function1<Continuation<? super Unit>, Object> {
+    final /* synthetic */ ByteChannel $channel;
+    int label;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public CIOReaderKt$attachForReadingImpl$1$timeout$1(ByteChannel byteChannel, Continuation<? super CIOReaderKt$attachForReadingImpl$1$timeout$1> continuation) {
+        super(1, continuation);
+        this.$channel = byteChannel;
+    }
+
+    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    public final Continuation<Unit> create(Continuation<?> continuation) {
+        return new CIOReaderKt$attachForReadingImpl$1$timeout$1(this.$channel, continuation);
+    }
+
+    @Override // kotlin.jvm.functions.Function1
+    public final Object invoke(Continuation<? super Unit> continuation) {
+        return ((CIOReaderKt$attachForReadingImpl$1$timeout$1) create(continuation)).invokeSuspend(Unit.a);
+    }
+
+    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    public final Object invokeSuspend(Object obj) throws Throwable {
+        m55.getCOROUTINE_SUSPENDED();
+        if (this.label != 0) {
+            j2b.h("call to 'resume' before 'invoke' with coroutine");
+            return null;
+        }
+        b.b(obj);
+        ByteWriteChannelOperationsKt.a(this.$channel, new SocketTimeoutException());
+        return Unit.a;
+    }
+}

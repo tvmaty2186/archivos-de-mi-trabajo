@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="color_000000_to_ffffff">#ffffff</color>
+    <color name="color_222222_to_ffffff">#ffffff</color>
+    <color name="color_333333_to_ccffffff">#ccffffff</color>
+    <color name="color_99000000_to_99ffffff">#99ffffff</color>
+    <color name="color_ffffff_to_e6000000">#e6000000</color>
+    <color name="permissionx_default_dialog_bg">#3c4043</color>
+    <color name="permissionx_split_line">#55565a</color>
+    <color name="permissionx_text_color">#fff</color>
+    <color name="permissionx_tint_color">#8ab6f5</color>
+</resources>

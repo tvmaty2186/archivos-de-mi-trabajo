@@ -1,0 +1,29 @@
+package com.google.android.gms.common.internal.service;
+
+import androidx.annotation.NonNull;
+import com.google.android.gms.common.annotation.KeepForSdk;
+import com.google.android.gms.common.api.Api;
+
+/* JADX INFO: compiled from: r8-map-id-bd4a31892fbdbe939c4ebab33a50183a3f883141f91cae5a3481bba362052f54 */
+/* JADX INFO: loaded from: classes5.dex */
+public final class Common {
+
+    @NonNull
+    @KeepForSdk
+    public static final Api<Api.ApiOptions.NoOptions> API;
+
+    @NonNull
+    @KeepForSdk
+    public static final Api.ClientKey<zah> CLIENT_KEY;
+    public static final zae zaa;
+    private static final Api.AbstractClientBuilder zab;
+
+    static {
+        Api.ClientKey<zah> clientKey = new Api.ClientKey<>();
+        CLIENT_KEY = clientKey;
+        zab zabVar = new zab();
+        zab = zabVar;
+        API = new Api<>("Common.API", zabVar, clientKey);
+        zaa = new zae();
+    }
+}

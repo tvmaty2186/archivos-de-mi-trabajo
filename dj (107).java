@@ -1,0 +1,36 @@
+package com.bytedance.adsdk.zb.ycx.zb;
+
+import defpackage.j2b;
+import java.util.List;
+
+/* JADX INFO: compiled from: r8-map-id-bd4a31892fbdbe939c4ebab33a50183a3f883141f91cae5a3481bba362052f54 */
+/* JADX INFO: loaded from: classes3.dex */
+public class dj extends ul<Float> {
+    public dj(List<com.bytedance.adsdk.zb.ul.ycx<Float>> list) {
+        super(list);
+    }
+
+    public float jw() {
+        return sya(sya(), lud());
+    }
+
+    public float sya(com.bytedance.adsdk.zb.ul.ycx<Float> ycxVar, float f) {
+        if (ycxVar.ycx == null || ycxVar.zb == null) {
+            j2b.h("Missing values for keyframe.");
+            return 0.0f;
+        }
+        if (this.sya == null) {
+            return com.bytedance.adsdk.zb.lt.lud.ycx(ycxVar.lt(), ycxVar.ul(), f);
+        }
+        ycxVar.ul.getClass();
+        dj();
+        fby();
+        throw null;
+    }
+
+    @Override // com.bytedance.adsdk.zb.ycx.zb.ycx
+    /* JADX INFO: renamed from: zb, reason: merged with bridge method [inline-methods] */
+    public Float ycx(com.bytedance.adsdk.zb.ul.ycx<Float> ycxVar, float f) {
+        return Float.valueOf(sya(ycxVar, f));
+    }
+}

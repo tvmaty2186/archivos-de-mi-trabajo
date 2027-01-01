@@ -1,0 +1,31 @@
+package defpackage;
+
+import android.os.Binder;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+
+/* JADX INFO: compiled from: r8-map-id-bd4a31892fbdbe939c4ebab33a50183a3f883141f91cae5a3481bba362052f54 */
+/* JADX INFO: loaded from: classes6.dex */
+public abstract class d1c extends Binder implements IInterface {
+    public d1c(String str) {
+        attachInterface(this, str);
+    }
+
+    public abstract boolean F(int i2, Parcel parcel);
+
+    @Override // android.os.Binder
+    public final boolean onTransact(int i2, Parcel parcel, Parcel parcel2, int i3) {
+        if (i2 <= 16777215) {
+            parcel.enforceInterface(getInterfaceDescriptor());
+        } else if (super.onTransact(i2, parcel, parcel2, i3)) {
+            return true;
+        }
+        return F(i2, parcel);
+    }
+
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this;
+    }
+}

@@ -1,0 +1,44 @@
+package defpackage;
+
+import java.util.AbstractMap;
+import java.util.Collection;
+import java.util.Map;
+import java.util.Set;
+
+/* JADX INFO: compiled from: r8-map-id-bd4a31892fbdbe939c4ebab33a50183a3f883141f91cae5a3481bba362052f54 */
+/* JADX INFO: loaded from: classes8.dex */
+public abstract class c2 extends AbstractMap implements Map, fl5 {
+    @Override // java.util.AbstractMap, java.util.Map
+    public final /* bridge */ Set<Map.Entry<Object, Object>> entrySet() {
+        return getEntries();
+    }
+
+    public abstract Set getEntries();
+
+    public /* bridge */ Set getKeys() {
+        return super.keySet();
+    }
+
+    public /* bridge */ int getSize() {
+        return super.size();
+    }
+
+    public /* bridge */ Collection<Object> getValues() {
+        return super.values();
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public final /* bridge */ Set<Object> keySet() {
+        return getKeys();
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public final /* bridge */ int size() {
+        return getSize();
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public final /* bridge */ Collection<Object> values() {
+        return getValues();
+    }
+}
