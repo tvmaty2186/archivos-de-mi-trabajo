@@ -1,0 +1,61 @@
+package com.google.ads.interactivemedia.v3.internal;
+
+/* JADX INFO: compiled from: r8-map-id-bd4a31892fbdbe939c4ebab33a50183a3f883141f91cae5a3481bba362052f54 */
+/* JADX INFO: loaded from: classes5.dex */
+public final class zzww extends Number {
+    private final String zza;
+
+    public zzww(String str) {
+        this.zza = str;
+    }
+
+    @Override // java.lang.Number
+    public final double doubleValue() {
+        return Double.parseDouble(this.zza);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof zzww) {
+            return this.zza.equals(((zzww) obj).zza);
+        }
+        return false;
+    }
+
+    @Override // java.lang.Number
+    public final float floatValue() {
+        return Float.parseFloat(this.zza);
+    }
+
+    public final int hashCode() {
+        return this.zza.hashCode();
+    }
+
+    @Override // java.lang.Number
+    public final int intValue() {
+        try {
+            try {
+                return Integer.parseInt(this.zza);
+            } catch (NumberFormatException unused) {
+                return (int) Long.parseLong(this.zza);
+            }
+        } catch (NumberFormatException unused2) {
+            return zzxf.zza(this.zza).intValue();
+        }
+    }
+
+    @Override // java.lang.Number
+    public final long longValue() {
+        try {
+            return Long.parseLong(this.zza);
+        } catch (NumberFormatException unused) {
+            return zzxf.zza(this.zza).longValue();
+        }
+    }
+
+    public final String toString() {
+        return this.zza;
+    }
+}

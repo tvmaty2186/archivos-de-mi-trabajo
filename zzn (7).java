@@ -1,0 +1,71 @@
+package com.google.android.gms.ads.internal.client;
+
+import android.os.Bundle;
+import com.google.android.gms.ads.RequestConfiguration;
+import java.util.ArrayList;
+import java.util.List;
+
+/* JADX INFO: compiled from: r8-map-id-bd4a31892fbdbe939c4ebab33a50183a3f883141f91cae5a3481bba362052f54 */
+/* JADX INFO: loaded from: classes6.dex */
+public final class zzn {
+    private Bundle zza = new Bundle();
+    private List zzb = new ArrayList();
+    private boolean zzc = false;
+    private int zzd = -1;
+    private final Bundle zze = new Bundle();
+    private final Bundle zzf = new Bundle();
+    private final List zzg = new ArrayList();
+    private int zzh = -1;
+    private String zzi = null;
+    private final List zzj = new ArrayList();
+    private int zzk = 60000;
+    private final int zzl = RequestConfiguration.PublisherPrivacyPersonalizationState.DEFAULT.getValue();
+    private long zzm = 0;
+
+    public final zzm zza() {
+        Bundle bundle = this.zze;
+        Bundle bundle2 = this.zza;
+        Bundle bundle3 = this.zzf;
+        return new zzm(8, -1L, bundle2, -1, this.zzb, this.zzc, this.zzd, false, null, null, null, null, bundle, bundle3, this.zzg, null, null, false, null, this.zzh, this.zzi, this.zzj, this.zzk, null, this.zzl, this.zzm, 0L, -1);
+    }
+
+    public final zzn zzb(Bundle bundle) {
+        this.zza = bundle;
+        return this;
+    }
+
+    public final zzn zzc(List list) {
+        this.zzb = list;
+        return this;
+    }
+
+    public final zzn zzd(boolean z) {
+        this.zzc = z;
+        return this;
+    }
+
+    public final zzn zze(int i2) {
+        this.zzd = i2;
+        return this;
+    }
+
+    public final zzn zzf(int i2) {
+        this.zzh = i2;
+        return this;
+    }
+
+    public final zzn zzg(String str) {
+        this.zzi = str;
+        return this;
+    }
+
+    public final zzn zzh(int i2) {
+        this.zzk = i2;
+        return this;
+    }
+
+    public final zzn zzi(long j) {
+        this.zzm = j;
+        return this;
+    }
+}

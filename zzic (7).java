@@ -1,0 +1,24 @@
+package com.google.ads.interactivemedia.v3.internal;
+
+import android.app.Activity;
+import android.app.Application;
+import android.os.Bundle;
+import java.util.Objects;
+
+/* JADX INFO: compiled from: r8-map-id-bd4a31892fbdbe939c4ebab33a50183a3f883141f91cae5a3481bba362052f54 */
+/* JADX INFO: loaded from: classes5.dex */
+final class zzic implements zzij {
+    final /* synthetic */ Activity zza;
+    final /* synthetic */ Bundle zzb;
+
+    public zzic(zzik zzikVar, Activity activity, Bundle bundle) {
+        this.zza = activity;
+        this.zzb = bundle;
+        Objects.requireNonNull(zzikVar);
+    }
+
+    @Override // com.google.ads.interactivemedia.v3.internal.zzij
+    public final void zza(Application.ActivityLifecycleCallbacks activityLifecycleCallbacks) {
+        activityLifecycleCallbacks.onActivityCreated(this.zza, this.zzb);
+    }
+}
