@@ -1,0 +1,75 @@
+package com.mbridge.msdk.playercommon.exoplayer2.extractor.mkv;
+
+import com.mbridge.msdk.playercommon.exoplayer2.extractor.ExtractorInput;
+import defpackage.j2b;
+import java.io.IOException;
+
+/* JADX INFO: compiled from: r8-map-id-bd4a31892fbdbe939c4ebab33a50183a3f883141f91cae5a3481bba362052f54 */
+/* JADX INFO: loaded from: classes7.dex */
+final class VarintReader {
+    private static final int STATE_BEGIN_READING = 0;
+    private static final int STATE_READ_CONTENTS = 1;
+    private static final long[] VARINT_LENGTH_MASKS = {128, 64, 32, 16, 8, 4, 2, 1};
+    private int length;
+    private final byte[] scratch = new byte[8];
+    private int state;
+
+    public static long assembleVarint(byte[] bArr, int i2, boolean z) {
+        long j = ((long) bArr[0]) & 255;
+        if (z) {
+            j &= ~VARINT_LENGTH_MASKS[i2 - 1];
+        }
+        for (int i3 = 1; i3 < i2; i3++) {
+            j = (j << 8) | (((long) bArr[i3]) & 255);
+        }
+        return j;
+    }
+
+    public static int parseUnsignedVarintLength(int i2) {
+        long j;
+        int i3 = 0;
+        do {
+            long[] jArr = VARINT_LENGTH_MASKS;
+            if (i3 >= jArr.length) {
+                return -1;
+            }
+            j = jArr[i3] & ((long) i2);
+            i3++;
+        } while (j == 0);
+        return i3;
+    }
+
+    public int getLastLength() {
+        return this.length;
+    }
+
+    public long readUnsignedVarint(ExtractorInput extractorInput, boolean z, boolean z2, int i2) throws InterruptedException, IOException {
+        if (this.state == 0) {
+            if (!extractorInput.readFully(this.scratch, 0, 1, z)) {
+                return -1L;
+            }
+            int unsignedVarintLength = parseUnsignedVarintLength(this.scratch[0] & 255);
+            this.length = unsignedVarintLength;
+            if (unsignedVarintLength == -1) {
+                j2b.h("No valid varint length mask found");
+                return 0L;
+            }
+            this.state = 1;
+        }
+        int i3 = this.length;
+        if (i3 > i2) {
+            this.state = 0;
+            return -2L;
+        }
+        if (i3 != 1) {
+            extractorInput.readFully(this.scratch, 1, i3 - 1);
+        }
+        this.state = 0;
+        return assembleVarint(this.scratch, this.length, z2);
+    }
+
+    public void reset() {
+        this.state = 0;
+        this.length = 0;
+    }
+}

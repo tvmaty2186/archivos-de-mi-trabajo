@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:tag="layout/view_discover_category_filter_v2_0"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <com.newleaf.app.android.victor.hall.category.CategoryFilterViewV2
+        android:id="@+id/filter_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+</LinearLayout>

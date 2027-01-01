@@ -1,0 +1,54 @@
+package defpackage;
+
+import io.bidmachine.AdsFormat;
+
+/* JADX INFO: compiled from: r8-map-id-bd4a31892fbdbe939c4ebab33a50183a3f883141f91cae5a3481bba362052f54 */
+/* JADX INFO: loaded from: classes8.dex */
+public abstract /* synthetic */ class x1b {
+    public static final /* synthetic */ int[] a;
+
+    static {
+        int[] iArr = new int[AdsFormat.values().length];
+        a = iArr;
+        try {
+            iArr[AdsFormat.Banner.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            a[AdsFormat.Banner_320x50.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            a[AdsFormat.Banner_728x90.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            a[AdsFormat.Banner_300x250.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[AdsFormat.Interstitial.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[AdsFormat.InterstitialStatic.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            a[AdsFormat.InterstitialVideo.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
+        try {
+            a[AdsFormat.Rewarded.ordinal()] = 8;
+        } catch (NoSuchFieldError unused8) {
+        }
+        try {
+            a[AdsFormat.RewardedStatic.ordinal()] = 9;
+        } catch (NoSuchFieldError unused9) {
+        }
+        try {
+            a[AdsFormat.RewardedVideo.ordinal()] = 10;
+        } catch (NoSuchFieldError unused10) {
+        }
+    }
+}

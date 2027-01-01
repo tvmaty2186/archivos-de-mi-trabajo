@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/cl_retract_guide"
+    android:tag="layout/view_watch_task_retract_guide_0"
+    android:background="@drawable/bg_watch_task_retract_guide"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <LinearLayout
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="16dp"
+        android:layout_marginRight="16dp"
+        android:layout_marginHorizontal="16dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/iv_retract_guide"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:scaleType="center"
+            android:contentDescription="@null"
+            app:srcCompat="@drawable/ic_watch_task_retract_eye"
+            app:tint="@color/rs_texticon_fixed_tertiary"/>
+        <androidx.appcompat.widget.AppCompatTextView
+            android:textColor="@color/rs_texticon_fixed_tertiary"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:id="@+id/tv_retract_guide"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/watch_task_drag_to_retract"
+            android:maxLines="2"
+            android:includeFontPadding="false"
+            app:autoSizeMaxTextSize="16sp"
+            app:autoSizeMinTextSize="8sp"
+            app:autoSizeStepGranularity="0.5sp"
+            app:autoSizeTextType="uniform"
+            style="@style/rs_headline_regular"/>
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,22 @@
+package defpackage;
+
+import androidx.room.RoomDatabase;
+
+/* JADX INFO: compiled from: r8-map-id-bd4a31892fbdbe939c4ebab33a50183a3f883141f91cae5a3481bba362052f54 */
+/* JADX INFO: loaded from: classes8.dex */
+public abstract /* synthetic */ class yg0 {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[RoomDatabase.JournalMode.values().length];
+        try {
+            iArr[RoomDatabase.JournalMode.TRUNCATE.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[RoomDatabase.JournalMode.WRITE_AHEAD_LOGGING.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+}

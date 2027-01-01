@@ -1,0 +1,31 @@
+package com.bytedance.adsdk.zb.sya.ycx;
+
+import java.util.List;
+
+/* JADX INFO: compiled from: r8-map-id-bd4a31892fbdbe939c4ebab33a50183a3f883141f91cae5a3481bba362052f54 */
+/* JADX INFO: loaded from: classes3.dex */
+public class ul extends xkz<com.bytedance.adsdk.zb.ul.sya, com.bytedance.adsdk.zb.ul.sya> {
+    public ul(List<com.bytedance.adsdk.zb.ul.ycx<com.bytedance.adsdk.zb.ul.sya>> list) {
+        super(list);
+    }
+
+    @Override // com.bytedance.adsdk.zb.sya.ycx.xkz, com.bytedance.adsdk.zb.sya.ycx.ry
+    public /* bridge */ /* synthetic */ List sya() {
+        return super.sya();
+    }
+
+    @Override // com.bytedance.adsdk.zb.sya.ycx.xkz
+    public /* bridge */ /* synthetic */ String toString() {
+        return super.toString();
+    }
+
+    @Override // com.bytedance.adsdk.zb.sya.ycx.ry
+    public com.bytedance.adsdk.zb.ycx.zb.ycx<com.bytedance.adsdk.zb.ul.sya, com.bytedance.adsdk.zb.ul.sya> ycx() {
+        return new com.bytedance.adsdk.zb.ycx.zb.ok(this.ycx);
+    }
+
+    @Override // com.bytedance.adsdk.zb.sya.ycx.xkz, com.bytedance.adsdk.zb.sya.ycx.ry
+    public /* bridge */ /* synthetic */ boolean zb() {
+        return super.zb();
+    }
+}

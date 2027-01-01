@@ -1,0 +1,88 @@
+package com.newleaf.app.android.victor.webReward;
+
+import com.google.android.gms.ads.RequestConfiguration;
+import com.mbridge.msdk.MBridgeConstans;
+import com.mbridge.msdk.playercommon.exoplayer2.text.ttml.TtmlNode;
+import com.newleaf.app.android.victor.base.BaseBean;
+import kotlin.Metadata;
+import kotlin.jvm.internal.Intrinsics;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+/* JADX INFO: compiled from: r8-map-id-bd4a31892fbdbe939c4ebab33a50183a3f883141f91cae5a3481bba362052f54 */
+/* JADX INFO: loaded from: classes8.dex */
+@Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\r\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u0000*\u0004\b\u0000\u0010\u00012\u00020\u0002B\u0019\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\b\u0010\u0005\u001a\u0004\u0018\u00018\u0000¢\u0006\u0004\b\u0006\u0010\u0007J\t\u0010\r\u001a\u00020\u0004HÆ\u0003J\u0010\u0010\u000e\u001a\u0004\u0018\u00018\u0000HÆ\u0003¢\u0006\u0002\u0010\u000bJ*\u0010\u000f\u001a\b\u0012\u0004\u0012\u00028\u00000\u00002\b\b\u0002\u0010\u0003\u001a\u00020\u00042\n\b\u0002\u0010\u0005\u001a\u0004\u0018\u00018\u0000HÆ\u0001¢\u0006\u0002\u0010\u0010J\u0014\u0010\u0011\u001a\u00020\u00122\b\u0010\u0013\u001a\u0004\u0018\u00010\u0014HÖ\u0083\u0004J\n\u0010\u0015\u001a\u00020\u0016HÖ\u0081\u0004J\n\u0010\u0017\u001a\u00020\u0004HÖ\u0081\u0004R\u0011\u0010\u0003\u001a\u00020\u0004¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0015\u0010\u0005\u001a\u0004\u0018\u00018\u0000¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b\n\u0010\u000b¨\u0006\u0018"}, d2 = {"Lcom/newleaf/app/android/victor/webReward/UpdateStatusParams;", RequestConfiguration.MAX_AD_CONTENT_RATING_T, "Lcom/newleaf/app/android/victor/base/BaseBean;", "name", "", TtmlNode.TAG_BODY, "<init>", "(Ljava/lang/String;Ljava/lang/Object;)V", "getName", "()Ljava/lang/String;", "getBody", "()Ljava/lang/Object;", "Ljava/lang/Object;", "component1", "component2", "copy", "(Ljava/lang/String;Ljava/lang/Object;)Lcom/newleaf/app/android/victor/webReward/UpdateStatusParams;", "equals", "", "other", "", "hashCode", "", "toString", MBridgeConstans.DYNAMIC_VIEW_WX_APP}, k = 1, mv = {2, 3, 0}, xi = 48)
+public final /* data */ class UpdateStatusParams<T> extends BaseBean {
+
+    @Nullable
+    private final T body;
+
+    @NotNull
+    private final String name;
+
+    public UpdateStatusParams(@NotNull String str, @Nullable T t) {
+        str.getClass();
+        this.name = str;
+        this.body = t;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static /* synthetic */ UpdateStatusParams copy$default(UpdateStatusParams updateStatusParams, String str, Object obj, int i2, Object obj2) {
+        if ((i2 & 1) != 0) {
+            str = updateStatusParams.name;
+        }
+        if ((i2 & 2) != 0) {
+            obj = updateStatusParams.body;
+        }
+        return updateStatusParams.copy(str, obj);
+    }
+
+    @NotNull
+    /* JADX INFO: renamed from: component1, reason: from getter */
+    public final String getName() {
+        return this.name;
+    }
+
+    @Nullable
+    public final T component2() {
+        return this.body;
+    }
+
+    @NotNull
+    public final UpdateStatusParams<T> copy(@NotNull String name, @Nullable T body) {
+        name.getClass();
+        return new UpdateStatusParams<>(name, body);
+    }
+
+    public boolean equals(@Nullable Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (!(other instanceof UpdateStatusParams)) {
+            return false;
+        }
+        UpdateStatusParams updateStatusParams = (UpdateStatusParams) other;
+        return Intrinsics.b(this.name, updateStatusParams.name) && Intrinsics.b(this.body, updateStatusParams.body);
+    }
+
+    @Nullable
+    public final T getBody() {
+        return this.body;
+    }
+
+    @NotNull
+    public final String getName() {
+        return this.name;
+    }
+
+    public int hashCode() {
+        int iHashCode = this.name.hashCode() * 31;
+        T t = this.body;
+        return iHashCode + (t == null ? 0 : t.hashCode());
+    }
+
+    @NotNull
+    public String toString() {
+        return "UpdateStatusParams(name=" + this.name + ", body=" + this.body + ")";
+    }
+}

@@ -1,0 +1,56 @@
+package com.google.android.gms.common.api.internal;
+
+import android.os.Bundle;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import com.google.android.gms.common.ConnectionResult;
+
+/* JADX INFO: compiled from: r8-map-id-bd4a31892fbdbe939c4ebab33a50183a3f883141f91cae5a3481bba362052f54 */
+/* JADX INFO: loaded from: classes5.dex */
+final class zax implements zabz {
+    final /* synthetic */ zaaa zaa;
+
+    public /* synthetic */ zax(zaaa zaaaVar, zaw zawVar) {
+        this.zaa = zaaaVar;
+    }
+
+    @Override // com.google.android.gms.common.api.internal.zabz
+    public final void zaa(@NonNull ConnectionResult connectionResult) {
+        this.zaa.zam.lock();
+        try {
+            this.zaa.zaj = connectionResult;
+            zaaa.zap(this.zaa);
+        } finally {
+            this.zaa.zam.unlock();
+        }
+    }
+
+    @Override // com.google.android.gms.common.api.internal.zabz
+    public final void zab(@Nullable Bundle bundle) {
+        this.zaa.zam.lock();
+        try {
+            zaaa.zao(this.zaa, bundle);
+            this.zaa.zaj = ConnectionResult.RESULT_SUCCESS;
+            zaaa.zap(this.zaa);
+        } finally {
+            this.zaa.zam.unlock();
+        }
+    }
+
+    @Override // com.google.android.gms.common.api.internal.zabz
+    public final void zac(int i2, boolean z) {
+        this.zaa.zam.lock();
+        try {
+            zaaa zaaaVar = this.zaa;
+            if (zaaaVar.zal || zaaaVar.zak == null || !zaaaVar.zak.isSuccess()) {
+                this.zaa.zal = false;
+                zaaa.zan(this.zaa, i2, z);
+            } else {
+                this.zaa.zal = true;
+                this.zaa.zae.onConnectionSuspended(i2);
+            }
+        } finally {
+            this.zaa.zam.unlock();
+        }
+    }
+}

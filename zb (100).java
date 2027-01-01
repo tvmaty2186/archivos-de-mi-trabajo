@@ -1,0 +1,100 @@
+package com.bytedance.sdk.openadsdk.core.xkz.ycx.ycx;
+
+import android.content.Context;
+import android.text.TextUtils;
+import java.io.IOException;
+import java.util.List;
+import org.xmlpull.v1.XmlPullParser;
+import org.xmlpull.v1.XmlPullParserException;
+
+/* JADX INFO: compiled from: r8-map-id-bd4a31892fbdbe939c4ebab33a50183a3f883141f91cae5a3481bba362052f54 */
+/* JADX INFO: loaded from: classes4.dex */
+public class zb {
+    public static com.bytedance.sdk.openadsdk.core.xkz.ycx ycx(Context context, XmlPullParser xmlPullParser, List<com.bytedance.sdk.openadsdk.core.xkz.zb.sya> list, int i2, double d) throws XmlPullParserException, IOException {
+        xmlPullParser.require(2, lud.ul, "InLine");
+        com.bytedance.sdk.openadsdk.core.xkz.ycx ycxVar = new com.bytedance.sdk.openadsdk.core.xkz.ycx();
+        while (true) {
+            if (xmlPullParser.next() == 3 && "InLine".equals(xmlPullParser.getName())) {
+                ycxVar.ycx().jc(list);
+                return ycxVar;
+            }
+            if (xmlPullParser.getEventType() == 2) {
+                String name = xmlPullParser.getName();
+                name.getClass();
+                switch (name) {
+                    case "AdVerifications":
+                        ycxVar.ycx(dj.ycx(xmlPullParser));
+                        context = context;
+                        break;
+                    case "Creatives":
+                        if (TextUtils.isEmpty(ycxVar.ul()) || ycxVar.sya() == null) {
+                            while (xmlPullParser.next() != 3) {
+                                if (xmlPullParser.getEventType() == 2) {
+                                    if ("Creative".equals(xmlPullParser.getName())) {
+                                        ycx(context, xmlPullParser, ycxVar, i2, d);
+                                    } else {
+                                        lud.ycx(xmlPullParser);
+                                    }
+                                }
+                            }
+                        } else {
+                            lud.ycx(xmlPullParser);
+                        }
+                        context = context;
+                        xmlPullParser = xmlPullParser;
+                        i2 = i2;
+                        d = d;
+                        break;
+                    case "Description":
+                        ycxVar.zb(lud.zb(xmlPullParser, name));
+                        break;
+                    case "Error":
+                        list.addAll(lud.ycx(xmlPullParser, name));
+                        break;
+                    case "Extensions":
+                        while (true) {
+                            if (xmlPullParser.getEventType() == 3 && "Extensions".equals(xmlPullParser.getName())) {
+                                break;
+                            }
+                            xmlPullParser.next();
+                            if (xmlPullParser.getEventType() == 2 && "AdVerifications".equals(xmlPullParser.getName())) {
+                                ycxVar.ycx(dj.ycx(xmlPullParser));
+                            }
+                        }
+                        context = context;
+                        xmlPullParser = xmlPullParser;
+                        i2 = i2;
+                        d = d;
+                        break;
+                    case "AdTitle":
+                        ycxVar.ycx(lud.zb(xmlPullParser, name));
+                        break;
+                    case "Impression":
+                        ycxVar.ycx().ycx(lud.ycx(xmlPullParser, name));
+                        break;
+                    default:
+                        lud.ycx(xmlPullParser);
+                        context = context;
+                        xmlPullParser = xmlPullParser;
+                        i2 = i2;
+                        d = d;
+                        break;
+                }
+            }
+        }
+    }
+
+    public static void ycx(Context context, XmlPullParser xmlPullParser, com.bytedance.sdk.openadsdk.core.xkz.ycx ycxVar, int i2, double d) throws XmlPullParserException, IOException {
+        while (xmlPullParser.next() != 3) {
+            if (xmlPullParser.getEventType() == 2) {
+                if ("Linear".equals(xmlPullParser.getName()) && TextUtils.isEmpty(ycxVar.ul())) {
+                    sya.ycx(xmlPullParser, ycxVar, i2, d);
+                } else if ("CompanionAds".equals(xmlPullParser.getName()) && ycxVar.sya() == null) {
+                    ycxVar.ycx(ycx.ycx(context, xmlPullParser));
+                } else {
+                    lud.ycx(xmlPullParser);
+                }
+            }
+        }
+    }
+}
