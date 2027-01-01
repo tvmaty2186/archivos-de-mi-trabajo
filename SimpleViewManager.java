@@ -1,0 +1,30 @@
+package com.facebook.react.uimanager;
+
+import android.view.View;
+import com.google.android.gms.ads.RequestConfiguration;
+import defpackage.mp5;
+import kotlin.Metadata;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+/* JADX INFO: compiled from: r8-map-id-bd4a31892fbdbe939c4ebab33a50183a3f883141f91cae5a3481bba362052f54 */
+/* JADX INFO: loaded from: classes5.dex */
+@Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\b&\u0018\u0000*\b\b\u0000\u0010\u0002*\u00020\u00012\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00020\u00040\u0003B\u0007¢\u0006\u0004\b\u0005\u0010\u0006J\u000f\u0010\u0007\u001a\u00020\u0004H\u0016¢\u0006\u0004\b\u0007\u0010\bJ\u0015\u0010\n\u001a\b\u0012\u0004\u0012\u00020\u00040\tH\u0016¢\u0006\u0004\b\n\u0010\u000bJ!\u0010\u0010\u001a\u00020\u000f2\u0006\u0010\f\u001a\u00028\u00002\b\u0010\u000e\u001a\u0004\u0018\u00010\rH\u0016¢\u0006\u0004\b\u0010\u0010\u0011¨\u0006\u0012"}, d2 = {"Lcom/facebook/react/uimanager/SimpleViewManager;", "Landroid/view/View;", RequestConfiguration.MAX_AD_CONTENT_RATING_T, "Lcom/facebook/react/uimanager/BaseViewManager;", "Lmp5;", "<init>", "()V", "createShadowNodeInstance", "()Lmp5;", "Ljava/lang/Class;", "getShadowNodeClass", "()Ljava/lang/Class;", "root", "", "extraData", "", "updateExtraData", "(Landroid/view/View;Ljava/lang/Object;)V", "ReactAndroid_release"}, k = 1, mv = {2, 1, 0}, xi = 48)
+public abstract class SimpleViewManager<T extends View> extends BaseViewManager<T, mp5> {
+    @Override // com.facebook.react.uimanager.ViewManager
+    @NotNull
+    public mp5 createShadowNodeInstance() {
+        return new mp5();
+    }
+
+    @Override // com.facebook.react.uimanager.ViewManager
+    @NotNull
+    public Class<mp5> getShadowNodeClass() {
+        return mp5.class;
+    }
+
+    @Override // com.facebook.react.uimanager.ViewManager
+    public void updateExtraData(@NotNull T root, @Nullable Object extraData) {
+        root.getClass();
+    }
+}

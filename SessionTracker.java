@@ -1,0 +1,266 @@
+package com.applovin.impl.sdk;
+
+import android.app.Activity;
+import android.app.Application;
+import android.content.BroadcastReceiver;
+import android.content.ComponentCallbacks2;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.content.res.Configuration;
+import com.applovin.impl.c5;
+import com.applovin.impl.u7;
+import java.util.Date;
+import java.util.UUID;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicLong;
+
+/* JADX INFO: compiled from: r8-map-id-bd4a31892fbdbe939c4ebab33a50183a3f883141f91cae5a3481bba362052f54 */
+/* JADX INFO: loaded from: classes3.dex */
+public class SessionTracker {
+    public static final String ACTION_APPLICATION_PAUSED = "com.applovin.application_paused";
+    public static final String ACTION_APPLICATION_RESUMED = "com.applovin.application_resumed";
+    final l a;
+    private final String b = UUID.randomUUID().toString();
+    private final AtomicBoolean c = new AtomicBoolean();
+    private final AtomicBoolean d = new AtomicBoolean();
+    private final AtomicInteger e = new AtomicInteger();
+    private final AtomicLong f = new AtomicLong();
+    private final AtomicLong g = new AtomicLong();
+
+    /* JADX INFO: renamed from: h, reason: collision with root package name */
+    private final AtomicLong f641h = new AtomicLong();
+
+    /* JADX INFO: renamed from: i, reason: collision with root package name */
+    private Date f642i;
+    private Date j;
+
+    /* JADX INFO: compiled from: r8-map-id-bd4a31892fbdbe939c4ebab33a50183a3f883141f91cae5a3481bba362052f54 */
+    public class a extends com.applovin.impl.b {
+        public a() {
+        }
+
+        @Override // com.applovin.impl.b, android.app.Application.ActivityLifecycleCallbacks
+        public void onActivityResumed(Activity activity) {
+            super.onActivityResumed(activity);
+            SessionTracker.this.b();
+        }
+    }
+
+    /* JADX INFO: compiled from: r8-map-id-bd4a31892fbdbe939c4ebab33a50183a3f883141f91cae5a3481bba362052f54 */
+    public class c extends BroadcastReceiver {
+        public c() {
+        }
+
+        @Override // android.content.BroadcastReceiver
+        public void onReceive(Context context, Intent intent) {
+            String action = intent.getAction();
+            if ("android.intent.action.USER_PRESENT".equals(action)) {
+                if (u7.h()) {
+                    SessionTracker.this.b();
+                }
+            } else if ("android.intent.action.SCREEN_OFF".equals(action)) {
+                SessionTracker.this.a();
+            }
+        }
+    }
+
+    /* JADX INFO: compiled from: r8-map-id-bd4a31892fbdbe939c4ebab33a50183a3f883141f91cae5a3481bba362052f54 */
+    public static /* synthetic */ class d {
+        static final /* synthetic */ int[] a;
+
+        static {
+            int[] iArr = new int[e.values().length];
+            a = iArr;
+            try {
+                iArr[e.STARTED.ordinal()] = 1;
+            } catch (NoSuchFieldError unused) {
+            }
+            try {
+                a[e.PAUSED.ordinal()] = 2;
+            } catch (NoSuchFieldError unused2) {
+            }
+            try {
+                a[e.RESUMED.ordinal()] = 3;
+            } catch (NoSuchFieldError unused3) {
+            }
+        }
+    }
+
+    /* JADX INFO: compiled from: r8-map-id-bd4a31892fbdbe939c4ebab33a50183a3f883141f91cae5a3481bba362052f54 */
+    public enum e {
+        STARTED("started"),
+        PAUSED("paused"),
+        RESUMED("resumed");
+
+        private final String a;
+
+        e(String str) {
+            this.a = str;
+        }
+
+        public String b() {
+            return this.a;
+        }
+    }
+
+    public SessionTracker(l lVar) {
+        this.a = lVar;
+        Application application = (Application) l.p();
+        application.registerActivityLifecycleCallbacks(new a());
+        application.registerComponentCallbacks(new b());
+        IntentFilter intentFilter = new IntentFilter("android.intent.action.SCREEN_OFF");
+        intentFilter.addAction("android.intent.action.USER_PRESENT");
+        application.registerReceiver(new c(), intentFilter);
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public void a() {
+        if (this.d.compareAndSet(false, true)) {
+            c();
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public void b() {
+        if (this.d.compareAndSet(true, false)) {
+            d();
+        }
+    }
+
+    private void c() {
+        this.a.Q();
+        if (p.a()) {
+            this.a.Q().a("SessionTracker", "Application Paused");
+        }
+        this.f.set(System.currentTimeMillis());
+        AppLovinBroadcastManager.sendBroadcastSync(new Intent(ACTION_APPLICATION_PAUSED), null);
+        if (this.c.get()) {
+            return;
+        }
+        boolean zBooleanValue = ((Boolean) this.a.a(c5.E3)).booleanValue();
+        long millis = TimeUnit.MINUTES.toMillis(((Long) this.a.a(c5.G3)).longValue());
+        if (this.f642i == null || System.currentTimeMillis() - this.f642i.getTime() >= millis) {
+            this.a.G().trackEvent("paused");
+            if (zBooleanValue) {
+                this.f642i = new Date();
+            }
+        }
+        if (zBooleanValue) {
+            return;
+        }
+        this.f642i = new Date();
+    }
+
+    private void d() {
+        this.a.Q();
+        if (p.a()) {
+            this.a.Q().a("SessionTracker", "Application Resumed");
+        }
+        this.g.set(System.currentTimeMillis());
+        this.f641h.addAndGet(this.g.get() - this.f.get());
+        boolean zBooleanValue = ((Boolean) this.a.a(c5.E3)).booleanValue();
+        long jLongValue = ((Long) this.a.a(c5.F3)).longValue();
+        AppLovinBroadcastManager.sendBroadcastSync(new Intent(ACTION_APPLICATION_RESUMED), null);
+        if (this.c.getAndSet(false)) {
+            return;
+        }
+        long millis = TimeUnit.MINUTES.toMillis(jLongValue);
+        if (this.j == null || System.currentTimeMillis() - this.j.getTime() >= millis) {
+            this.a.G().trackEvent("resumed");
+            if (zBooleanValue) {
+                this.j = new Date();
+            }
+        }
+        if (zBooleanValue) {
+            return;
+        }
+        this.j = new Date();
+    }
+
+    public long getAppEnteredBackgroundTimeMillis() {
+        return this.f.get();
+    }
+
+    public long getAppEnteredForegroundTimeMillis() {
+        return this.g.get();
+    }
+
+    public e getCurrentApplicationState() {
+        if (this.d.get()) {
+            return e.PAUSED;
+        }
+        return this.f.get() != 0 ? e.RESUMED : e.STARTED;
+    }
+
+    public long getCurrentApplicationStateDurationMillis() {
+        long jO;
+        long jCurrentTimeMillis = System.currentTimeMillis();
+        int i2 = d.a[getCurrentApplicationState().ordinal()];
+        if (i2 == 1) {
+            jO = l.o();
+        } else if (i2 == 2) {
+            jO = this.f.get();
+        } else {
+            if (i2 != 3) {
+                return -1L;
+            }
+            jO = this.g.get();
+        }
+        return jCurrentTimeMillis - jO;
+    }
+
+    public int getLastTrimMemoryLevel() {
+        return this.e.get();
+    }
+
+    public String getSessionId() {
+        return this.b;
+    }
+
+    public long getTotalBackgroundDurationMillis() {
+        e currentApplicationState = getCurrentApplicationState();
+        e eVar = e.PAUSED;
+        AtomicLong atomicLong = this.f641h;
+        if (currentApplicationState != eVar) {
+            return atomicLong.get();
+        }
+        return getCurrentApplicationStateDurationMillis() + atomicLong.get();
+    }
+
+    public boolean isApplicationPaused() {
+        return this.d.get();
+    }
+
+    public void pauseForClick() {
+        this.c.set(true);
+    }
+
+    public void resumeForClick() {
+        this.c.set(false);
+    }
+
+    /* JADX INFO: compiled from: r8-map-id-bd4a31892fbdbe939c4ebab33a50183a3f883141f91cae5a3481bba362052f54 */
+    public class b implements ComponentCallbacks2 {
+        public b() {
+        }
+
+        @Override // android.content.ComponentCallbacks2
+        public void onTrimMemory(int i2) {
+            SessionTracker.this.e.set(i2);
+            if (i2 == 20) {
+                SessionTracker.this.a();
+            }
+        }
+
+        @Override // android.content.ComponentCallbacks
+        public void onLowMemory() {
+        }
+
+        @Override // android.content.ComponentCallbacks
+        public void onConfigurationChanged(Configuration configuration) {
+        }
+    }
+}

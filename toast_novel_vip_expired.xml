@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:paddingLeft="16dp"
+    android:paddingRight="16dp"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingHorizontal="16dp">
+    <androidx.appcompat.widget.AppCompatTextView
+        android:textColor="@color/texticon_primary"
+        android:gravity="center"
+        android:layout_gravity="center"
+        android:id="@android:id/message"
+        android:background="@drawable/bg_backgrounds_background_4_r4"
+        android:padding="12dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:includeFontPadding="false"
+        android:textDirection="locale"
+        android:textAlignment="center"
+        style="@style/footnote_regular"/>
+</FrameLayout>
