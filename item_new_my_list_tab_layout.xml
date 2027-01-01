@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="28dp"
+    android:paddingEnd="8dp">
+    <androidx.appcompat.widget.AppCompatTextView
+        android:textColor="@color/rs_texticon_default_secondary"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:id="@+id/tv_tab"
+        android:background="@drawable/bg_rs_line_default_line_3_stroke_corner49"
+        android:layout_width="wrap_content"
+        android:layout_height="28dp"
+        android:maxWidth="206dp"
+        android:maxLines="1"
+        android:includeFontPadding="false"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        style="@style/rs_footnote_regular"/>
+    <View
+        android:layout_gravity="end|top"
+        android:id="@+id/iv_red_point"
+        android:background="@drawable/bg_rs_fills_brand_default_circle_index"
+        android:visibility="gone"
+        android:layout_width="6dp"
+        android:layout_height="6dp"/>
+</FrameLayout>

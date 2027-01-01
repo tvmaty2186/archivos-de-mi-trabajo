@@ -1,0 +1,30 @@
+package com.applovin.impl;
+
+import android.net.Uri;
+import com.applovin.impl.sdk.utils.CollectionUtils;
+import com.applovin.impl.sdk.utils.StringUtils;
+import java.util.Arrays;
+
+/* JADX INFO: compiled from: r8-map-id-bd4a31892fbdbe939c4ebab33a50183a3f883141f91cae5a3481bba362052f54 */
+/* JADX INFO: loaded from: classes3.dex */
+public class k1 {
+    private final com.applovin.impl.sdk.l a;
+
+    public k1(com.applovin.impl.sdk.l lVar) {
+        this.a = lVar;
+    }
+
+    public void a(Uri uri) {
+        com.applovin.impl.sdk.p.g("DeepLinkManager", "Processing incoming URL: " + uri);
+        if (CollectionUtils.atLeastOneValueMatch(uri.getQueryParameterNames(), Arrays.asList("aleid", "alart"))) {
+            String queryParameter = uri.getQueryParameter("alart");
+            if (StringUtils.isValidString(queryParameter)) {
+                this.a.z0().b(queryParameter);
+            }
+            String queryParameter2 = uri.getQueryParameter("aleid");
+            if (StringUtils.isValidString(queryParameter2)) {
+                this.a.z0().c(queryParameter2);
+            }
+        }
+    }
+}

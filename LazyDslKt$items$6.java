@@ -1,0 +1,33 @@
+package androidx.compose.foundation.lazy;
+
+import com.google.android.gms.ads.RequestConfiguration;
+import com.tiktok.appevents.edp.TTEDPEventConstants;
+import kotlin.Metadata;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.internal.Lambda;
+import org.jetbrains.annotations.NotNull;
+
+/* JADX INFO: compiled from: r8-map-id-bd4a31892fbdbe939c4ebab33a50183a3f883141f91cae5a3481bba362052f54 */
+/* JADX INFO: loaded from: classes3.dex */
+@Metadata(d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u00022\u0006\u0010\u0003\u001a\u00020\u0004H\n¢\u0006\u0002\b\u0005"}, d2 = {"<anonymous>", "", RequestConfiguration.MAX_AD_CONTENT_RATING_T, TTEDPEventConstants.EDP_EVENT_PROPERTY_INDEX, "", "invoke"}, k = 3, mv = {1, 6, 0}, xi = 176)
+public final class LazyDslKt$items$6 extends Lambda implements Function1<Integer, Object> {
+    final /* synthetic */ Object[] $items;
+    final /* synthetic */ Function1<Object, Object> $key;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public LazyDslKt$items$6(Function1<Object, ? extends Object> function1, Object[] objArr) {
+        super(1);
+        this.$key = function1;
+        this.$items = objArr;
+    }
+
+    @Override // kotlin.jvm.functions.Function1
+    public /* bridge */ /* synthetic */ Object invoke(Object obj) {
+        return invoke(((Number) obj).intValue());
+    }
+
+    @NotNull
+    public final Object invoke(int i2) {
+        return this.$key.invoke(this.$items[i2]);
+    }
+}

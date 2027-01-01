@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:tag="layout/item_new_my_list_library_book_layout_0"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <com.newleaf.app.android.victor.view.BookCoverView
+        android:id="@+id/book_cover"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:bookCoverCornerMode="top"
+        app:bookCoverImageInset="0dp"
+        app:bookCoverOverlayInset="4dp"/>
+    <com.newleaf.app.android.victor.view.CountDownTextView
+        android:textSize="10sp"
+        android:textColor="@color/rs_texticon_default_primary"
+        android:gravity="center"
+        android:id="@+id/tv_count_down_time"
+        android:background="@drawable/bg_000000_alpha80_corner_6"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="16dp"
+        android:includeFontPadding="false"
+        android:paddingStart="5dp"
+        android:paddingEnd="5dp"/>
+</FrameLayout>

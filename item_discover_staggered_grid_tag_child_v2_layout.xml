@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.AppCompatTextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:textColor="@color/rs_texticon_default_primary"
+    android:ellipsize="end"
+    android:gravity="center"
+    android:id="@+id/tv_tag_name"
+    android:tag="layout/item_discover_staggered_grid_tag_child_v2_layout_0"
+    android:background="@drawable/bg_rs_fills_default_fill_4_corner8"
+    android:padding="8dp"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:maxLines="1"
+    android:includeFontPadding="false"
+    style="@style/rs_footnote_regular"/>

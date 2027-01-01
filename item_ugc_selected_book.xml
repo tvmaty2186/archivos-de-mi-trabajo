@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/fl_container"
+    android:tag="layout/item_ugc_selected_book_0"
+    android:layout_width="60dp"
+    android:layout_height="80dp">
+    <ImageView
+        android:id="@+id/iv_cover"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:contentDescription="@null"/>
+    <ImageView
+        android:layout_gravity="end|top"
+        android:id="@+id/iv_remove"
+        android:layout_width="16dp"
+        android:layout_height="16dp"
+        android:layout_margin="2dp"
+        android:src="@drawable/icon_close_circle_black"
+        android:contentDescription="@string/delete"/>
+    <TextView
+        android:textColor="@color/rs_texticon_fixed_primary"
+        android:gravity="center"
+        android:layout_gravity="start|bottom"
+        android:id="@+id/tv_index"
+        android:background="@drawable/bg_rs_mask_component_tr_bl_corner8"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minWidth="16dp"
+        android:minHeight="16dp"
+        android:maxLines="1"
+        android:includeFontPadding="false"
+        android:paddingStart="3dp"
+        android:paddingEnd="3dp"
+        style="@style/rs_caption_regular"/>
+</FrameLayout>

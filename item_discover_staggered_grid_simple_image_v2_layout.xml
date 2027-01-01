@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.newleaf.app.android.victor.view.RoundImageView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/iv_book_poster"
+    android:background="@drawable/bg_rs_fills_backgrounds_bg_2_r12"
+    android:layout_width="match_parent"
+    android:layout_height="236dp"
+    android:scaleType="centerCrop"
+    app:radius="12dp"/>

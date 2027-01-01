@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.AppCompatTextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:gravity="center"
+    android:id="@+id/tv_text"
+    android:tag="layout/item_category_v2_view_0"
+    android:paddingLeft="16dp"
+    android:paddingRight="16dp"
+    android:layout_width="wrap_content"
+    android:layout_height="28dp"
+    android:includeFontPadding="false"
+    android:paddingHorizontal="16dp"
+    style="@style/rs_footnote_regular"/>

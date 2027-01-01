@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="48dp"
+    android:layout_height="64dp">
+    <com.newleaf.app.android.victor.view.RoundImageView
+        android:id="@+id/img_cover"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:radius="8dp"
+        style="@style/v_book_poster_image_style"/>
+    <ImageView
+        android:id="@+id/img_bg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+    <View
+        android:id="@+id/view_unselected_mask"
+        android:background="@drawable/bg_rs_mask_component_corner8"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+    <com.newleaf.app.android.victor.view.SLoadingIndicatorView2
+        android:layout_gravity="center"
+        android:id="@+id/lottie_view"
+        android:visibility="gone"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:s_indicator="LineScalePulseOutWave"
+        app:s_indicator_color="@color/color_white90"/>
+    <View
+        android:id="@+id/view_selected_border"
+        android:background="@drawable/bg_transparent_stroke_rs_line_fixed_line_2_corner8"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+</FrameLayout>

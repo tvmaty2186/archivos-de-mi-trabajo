@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:tag="layout/item_ugc_select_book_0"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <com.newleaf.app.android.victor.view.BookCoverView
+        android:id="@+id/book_cover"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:bookCoverCornerMode="top"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+    <View
+        android:id="@+id/v_select_mask"
+        android:background="@drawable/bg_rs_fills_inverse_fill_2_top_corner12"
+        android:visibility="gone"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintDimensionRatio="111:148"
+        app:layout_constraintEnd_toEndOf="@+id/book_cover"
+        app:layout_constraintStart_toStartOf="@+id/book_cover"
+        app:layout_constraintTop_toTopOf="@+id/book_cover"/>
+    <TextView
+        android:textColor="@color/rs_texticon_fixed_default"
+        android:gravity="center"
+        android:id="@+id/tv_select_index"
+        android:background="@drawable/bg_rs_fills_brand_default_corner16"
+        android:visibility="gone"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:minWidth="20dp"
+        android:minHeight="20dp"
+        android:maxLines="1"
+        android:includeFontPadding="false"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp"
+        android:layout_marginEnd="4dp"
+        app:layout_constraintEnd_toEndOf="@+id/v_select_mask"
+        app:layout_constraintTop_toTopOf="@+id/v_select_mask"
+        style="@style/rs_footnote_medium"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

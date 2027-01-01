@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/cl_item_root"
+    android:tag="layout/item_new_my_list_watchlist_edit_layout_0"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <CheckBox
+        android:id="@+id/cb_edit_select"
+        android:background="@drawable/check_delete_all2"
+        android:focusable="false"
+        android:clickable="false"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:button="@null"
+        app:layout_constraintBottom_toBottomOf="@+id/series_card"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/series_card"/>
+    <include
+        android:id="@+id/series_card"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/cb_edit_select"
+        app:layout_constraintTop_toTopOf="parent"
+        layout="@layout/view_plant_grass_series_combine_layout"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

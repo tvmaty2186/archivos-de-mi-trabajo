@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.newleaf.app.android.victor.view.BookCoverView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/book_cover_view"
+    android:tag="layout/item_playing_detail_book_v2_0"
+    android:layout_width="111dp"
+    android:layout_height="wrap_content"/>

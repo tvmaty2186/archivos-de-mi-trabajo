@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.newleaf.app.android.victor.view.LoadFailView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:tag="layout/item_new_my_list_empty_data_layout_0"
+    android:paddingTop="40dp"
+    android:paddingBottom="40dp"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingVertical="40dp"
+    app:load_fail_view_bg_color="@color/rs_fills_backgrounds_bg_1"/>

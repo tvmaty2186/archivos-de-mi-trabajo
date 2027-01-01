@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:tag="layout/item_hall_grid_type_layout_v2_0"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <com.newleaf.app.android.victor.view.BookCoverView
+        android:id="@+id/book_cover_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+    <ViewStub
+        android:id="@+id/vs_grid_series_cover_view_v2"
+        android:visibility="gone"
+        android:layout="@layout/view_stub_grid_series_combine_cover_v2"
+        android:inflatedId="@+id/grid_series_cover_view_v2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+</FrameLayout>

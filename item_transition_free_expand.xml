@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.AppCompatTextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:textColor="@color/rs_texticon_default_secondary"
+    android:gravity="center"
+    android:id="@+id/tv_expand"
+    android:tag="layout/item_transition_free_expand_0"
+    android:paddingTop="12dp"
+    android:paddingBottom="12dp"
+    android:focusable="true"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:text="@string/transition_free_more_ways_to_unlock"
+    android:includeFontPadding="false"
+    style="@style/footnote_medium"/>

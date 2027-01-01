@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.newleaf.app.android.victor.view.RecyclerViewAtViewPager2 xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rv_list"
+    android:tag="layout/item_category_group_v2_view_0"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"/>

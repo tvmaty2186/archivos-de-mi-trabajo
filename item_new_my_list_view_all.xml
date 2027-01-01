@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/cl_view_all"
+    android:tag="layout/item_new_my_list_view_all_0"
+    android:background="@drawable/bg_rs_fills_backgrounds_bg_2_r12"
+    android:layout_width="102dp"
+    android:layout_height="wrap_content">
+    <com.newleaf.app.android.victor.view.BookCoverView
+        android:visibility="invisible"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:importantForAccessibility="no"
+        app:bookCoverCornerMode="top"/>
+    <LinearLayout
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="8dp"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <TextView
+            android:textColor="@color/rs_texticon_default_tertiary"
+            android:gravity="center"
+            android:id="@+id/tv_view_all"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/view_all"
+            android:maxLines="3"
+            android:includeFontPadding="false"
+            style="@style/rs_footnote_regular"/>
+        <ImageView
+            android:id="@+id/iv_view_all"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginTop="16dp"
+            android:src="@drawable/ic_today_update_view_all_arrow_v2"
+            android:contentDescription="@string/description_see_all"/>
+    </LinearLayout>
+</FrameLayout>

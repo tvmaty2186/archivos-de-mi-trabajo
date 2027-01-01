@@ -1,0 +1,26 @@
+package com.google.android.datatransport.runtime.firebase.transport;
+
+import defpackage.cb8;
+
+/* JADX INFO: compiled from: r8-map-id-bd4a31892fbdbe939c4ebab33a50183a3f883141f91cae5a3481bba362052f54 */
+/* JADX INFO: loaded from: classes5.dex */
+public enum LogEventDropped$Reason implements cb8 {
+    REASON_UNKNOWN(0),
+    MESSAGE_TOO_OLD(1),
+    CACHE_FULL(2),
+    PAYLOAD_TOO_BIG(3),
+    MAX_RETRIES_REACHED(4),
+    INVALID_PAYLOD(5),
+    SERVER_ERROR(6);
+
+    private final int number_;
+
+    LogEventDropped$Reason(int i2) {
+        this.number_ = i2;
+    }
+
+    @Override // defpackage.cb8
+    public int getNumber() {
+        return this.number_;
+    }
+}

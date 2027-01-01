@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:tag="layout/item_discover_second_tab_v2_layout_0"
+    android:clipChildren="false"
+    android:layout_width="wrap_content"
+    android:layout_height="28dp">
+    <TextView
+        android:gravity="center"
+        android:id="@+id/tv_tab"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:includeFontPadding="false"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        style="@style/rs_footnote_regular"/>
+    <ImageView
+        android:id="@+id/iv_tab"
+        android:visibility="gone"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:scaleType="fitCenter"/>
+    <ImageView
+        android:layout_gravity="end|top"
+        android:id="@+id/iv_red_point"
+        android:background="@drawable/discover_channel_tab_red_point"
+        android:visibility="gone"
+        android:layout_width="6dp"
+        android:layout_height="6dp"
+        android:layout_marginEnd="-3dp"/>
+</FrameLayout>
