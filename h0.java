@@ -1,0 +1,30 @@
+package defpackage;
+
+import android.graphics.RectF;
+import java.util.Arrays;
+
+/* JADX INFO: compiled from: r8-map-id-bd4a31892fbdbe939c4ebab33a50183a3f883141f91cae5a3481bba362052f54 */
+/* JADX INFO: loaded from: classes6.dex */
+public final class h0 implements hs1 {
+    public final float a;
+
+    public h0(float f) {
+        this.a = f;
+    }
+
+    @Override // defpackage.hs1
+    public final float b(RectF rectF) {
+        return this.a;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        return (obj instanceof h0) && this.a == ((h0) obj).a;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Float.valueOf(this.a)});
+    }
+}
