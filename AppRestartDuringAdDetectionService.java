@@ -1,0 +1,33 @@
+package com.applovin.impl.adview.activity;
+
+import android.app.Service;
+import android.content.Intent;
+import android.os.IBinder;
+
+/* JADX INFO: compiled from: r8-map-id-bd4a31892fbdbe939c4ebab33a50183a3f883141f91cae5a3481bba362052f54 */
+/* JADX INFO: loaded from: classes3.dex */
+public class AppRestartDuringAdDetectionService extends Service {
+    private static volatile boolean a;
+
+    public static boolean a() {
+        return a;
+    }
+
+    @Override // android.app.Service
+    public IBinder onBind(Intent intent) {
+        return null;
+    }
+
+    @Override // android.app.Service
+    public int onStartCommand(Intent intent, int i2, int i3) {
+        a = false;
+        return 2;
+    }
+
+    @Override // android.app.Service
+    public void onTaskRemoved(Intent intent) {
+        super.onTaskRemoved(intent);
+        a = true;
+        stopSelf();
+    }
+}

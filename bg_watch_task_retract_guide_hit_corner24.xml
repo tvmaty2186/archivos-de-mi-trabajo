@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient
+        android:startColor="@color/rsprimitive_color_gray_3"
+        android:endColor="@color/watch_task_retract_guide_hit_gradient_end"
+        android:angle="270"/>
+    <corners android:radius="24dp"/>
+    <stroke
+        android:width="3dp"
+        android:color="@color/rs_line_default_line_5"/>
+</shape>

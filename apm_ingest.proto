@@ -1,0 +1,205 @@
+syntax = "proto3";
+
+package apm.v1;
+
+option go_package = "gitlab.stardustgod.com/rs/cm-apm/gen/apm/v1;apmv1";
+option java_multiple_files = true;
+option java_outer_classname = "ApmIngestProto";
+option java_package = "com.crazymaple.eventtracking.apm";
+
+enum EventType {
+  EVENT_TYPE_UNSPECIFIED = 0;
+  EVENT_TYPE_CRASH = 1;
+  EVENT_TYPE_ERROR = 2;
+  EVENT_TYPE_SESSION = 3;
+  EVENT_TYPE_PERFORMANCE = 4;
+}
+
+enum IngestStatus {
+  INGEST_STATUS_UNSPECIFIED = 0;
+  INGEST_STATUS_VALIDATED = 1;
+  INGEST_STATUS_ACCEPTED = 2;
+  INGEST_STATUS_REJECTED = 3;
+}
+
+message EventEnvelope {
+  string event_id = 1 [json_name = "_unique_event_id"];
+  uint32 schema_version = 2 [json_name = "_schema_version"];
+  string app_id = 3 [json_name = "_app_id"];
+  int64 event_time_unix_ms = 4 [json_name = "_os_timestamp"];
+  EventType event_type = 5 [json_name = "_event_type"];
+  bytes payload = 6 [json_name = "_payload"];
+  string ad_id = 7 [json_name = "_ad_id"];
+  string app_activate_id = 8 [json_name = "_app_activate_id"];
+  string app_channel_id = 9 [json_name = "_app_channel_id"];
+  string app_install_id = 10 [json_name = "_app_install_id"];
+  string app_lang = 11 [json_name = "_app_lang"];
+  string app_user_id = 12 [json_name = "_app_user_id"];
+  string app_version = 13 [json_name = "_app_version"];
+  string device_brand = 14 [json_name = "_device_brand"];
+  string device_id = 15 [json_name = "_device_id"];
+  string device_model = 16 [json_name = "_device_model"];
+  int32 device_network_type = 17 [json_name = "_device_network_type"];
+  string event_name = 18 [json_name = "_event_name"];
+  string idfv = 19 [json_name = "_idfv"];
+  int64 identifier = 20 [json_name = "_indentifier"];
+  string os_timezone_offset = 21 [json_name = "_os_timezone_offset"];
+  string os_type = 22 [json_name = "_os_type"];
+  string os_version = 23 [json_name = "_os_version"];
+  string package_name = 24 [json_name = "_package_name"];
+  string sub_event_name = 25 [json_name = "_sub_event_name"];
+  string properties_json = 26 [json_name = "_properties_json"];
+}
+
+message BatchUploadRequest {
+  repeated EventEnvelope events = 1;
+}
+
+message ClientMetadata {
+  string channel_id = 1;
+  string client_version = 2;
+  string sdk_version = 3;
+  string os_type = 4;
+  string device_version = 5;
+  string device_id = 6;
+  string language = 7;
+  string client_trace_id = 8;
+}
+
+message IngestedEvent {
+  uint32 schema_version = 1;
+  EventEnvelope event = 2;
+  ClientMetadata client = 3;
+  int64 process_time = 4;
+}
+
+message EventResult {
+  string event_id = 1;
+  bool accepted = 2;
+  string error_code = 3;
+  IngestStatus status = 4;
+  string error_message = 5;
+}
+
+message BatchUploadResponse {
+  uint32 accepted_count = 1;
+  uint32 rejected_count = 2;
+  repeated EventResult results = 3;
+  uint32 validated_count = 4;
+}
+
+message ErrorResponse {
+  string code = 1;
+}
+
+message EventReportResponse {
+  uint32 code = 1;
+  string mark = 2;
+  string msg = 3;
+  uint32 server_time = 4 [json_name = "server_time"];
+  string client_trace_id = 5 [json_name = "clientTraceId"];
+  EventResult data = 6;
+}
+
+message BatchReportResponse {
+  uint32 code = 1;
+  string mark = 2;
+  string msg = 3;
+  uint32 server_time = 4 [json_name = "server_time"];
+  string client_trace_id = 5 [json_name = "clientTraceId"];
+  BatchUploadResponse data = 6;
+}
+
+message ErrorReportResponse {
+  uint32 code = 1;
+  string mark = 2;
+  string msg = 3;
+  uint32 server_time = 4 [json_name = "server_time"];
+  string client_trace_id = 5 [json_name = "clientTraceId"];
+  ErrorResponse data = 6;
+}
+
+message ClientConfigRequest {
+  string current_config_version = 1;
+}
+
+message SamplingRule {
+  EventType event_type = 1;
+  string event_name = 2;
+  string sub_event_name = 3;
+  uint32 sample_rate_ppm = 4;
+}
+
+message FileUploadConfig {
+  bool enabled = 1;
+  uint64 max_file_bytes = 2;
+  repeated string compression_types = 3;
+  string upload_path = 4;
+}
+
+message StabilityConfig {
+  optional bool lag_monitor_enabled = 1;
+  optional bool crash_report_enabled = 2;
+  optional uint32 lag_notify_ms = 3;
+  optional uint32 lag_report_ms = 4;
+  optional uint32 freeze_ms = 5;
+  optional uint32 sample_interval_ms = 6;
+  optional uint32 dup_stack_limit_24h = 7;
+  optional uint32 daily_report_limit = 8;
+  optional bool crash_enabled = 9;
+  optional bool anr_enabled = 10;
+}
+
+message ClientAPMConfig {
+  bool enabled = 1;
+  string config_version = 2;
+  uint32 refresh_interval_seconds = 3;
+  uint32 report_interval_seconds = 4;
+  uint32 max_batch_events = 5;
+  uint64 max_batch_bytes = 6;
+  string sampling_salt = 7;
+  FileUploadConfig file_upload = 8;
+  repeated SamplingRule sampling_rules = 9;
+  StabilityConfig stability_config = 10;
+}
+
+message ClientConfigResult {
+  bool not_modified = 1;
+  string config_version = 2;
+  uint32 refresh_interval_seconds = 3;
+  ClientAPMConfig config = 4;
+}
+
+message ClientConfigResponse {
+  uint32 code = 1;
+  string mark = 2;
+  string msg = 3;
+  uint32 server_time = 4 [json_name = "server_time"];
+  string client_trace_id = 5 [json_name = "clientTraceId"];
+  ClientConfigResult data = 6;
+}
+
+enum DiagnosticFileType {
+  DIAGNOSTIC_FILE_TYPE_UNSPECIFIED = 0;
+  DIAGNOSTIC_FILE_TYPE_STACKTRACE = 1;
+  DIAGNOSTIC_FILE_TYPE_MINIDUMP = 2;
+  DIAGNOSTIC_FILE_TYPE_DIAGNOSTIC = 3;
+}
+
+message FileUploadResult {
+  string file_id = 1;
+  string event_id = 2;
+  DiagnosticFileType file_type = 3;
+  uint64 size_bytes = 4;
+  string sha256 = 5;
+  int64 uploaded_at_unix_ms = 6;
+}
+
+message FileUploadResponse {
+  uint32 code = 1;
+  string mark = 2;
+  string msg = 3;
+  uint32 server_time = 4 [json_name = "server_time"];
+  string client_trace_id = 5 [json_name = "clientTraceId"];
+  FileUploadResult data = 6;
+}

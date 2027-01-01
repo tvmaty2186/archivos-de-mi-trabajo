@@ -1,0 +1,43 @@
+package com.bykv.vk.openvk.preload.geckox.statistic.model;
+
+import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
+
+/* JADX INFO: compiled from: r8-map-id-bd4a31892fbdbe939c4ebab33a50183a3f883141f91cae5a3481bba362052f54 */
+/* JADX INFO: loaded from: classes3.dex */
+public final class a {
+    public boolean A;
+    public boolean B;
+    public String C;
+    public String D;
+    public String a;
+    public String b;
+    public String c;
+    public String d;
+    public long f;
+    public long g;
+
+    /* JADX INFO: renamed from: h, reason: collision with root package name */
+    public boolean f730h;
+
+    /* JADX INFO: renamed from: i, reason: collision with root package name */
+    public boolean f731i;
+    public boolean j;
+    public boolean k;
+    public long l;
+    public long m;
+    public String n;
+    public Long o;
+    public Long p;
+    public String q;
+    public String r;
+    public String s;
+    public String t;
+    public long v;
+    public long w;
+    public long x;
+    public long y;
+    public boolean z;
+    public List<StatisticModel.PackageStatisticModel.DownloadFailRecords> e = new CopyOnWriteArrayList();
+    public List<StatisticModel.PackageStatisticModel.DownloadFailRecords> u = new CopyOnWriteArrayList();
+}

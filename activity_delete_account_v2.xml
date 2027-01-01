@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.fragment.app.FragmentContainerView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/delete_account_fragment_container"
+    android:tag="layout/activity_delete_account_v2_0"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"/>

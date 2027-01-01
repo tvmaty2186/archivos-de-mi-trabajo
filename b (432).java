@@ -1,0 +1,94 @@
+package com.mbridge.msdk.click.entity;
+
+import android.content.Context;
+import com.mbridge.msdk.foundation.entity.CampaignEx;
+
+/* JADX INFO: compiled from: r8-map-id-bd4a31892fbdbe939c4ebab33a50183a3f883141f91cae5a3481bba362052f54 */
+/* JADX INFO: loaded from: classes5.dex */
+public class b {
+    private Context a;
+    private String b;
+    private String c;
+    private String d;
+    private CampaignEx e;
+    private boolean f;
+    private boolean g;
+
+    /* JADX INFO: renamed from: h, reason: collision with root package name */
+    private boolean f1182h;
+
+    /* JADX INFO: renamed from: i, reason: collision with root package name */
+    private int f1183i;
+
+    public void a(Context context) {
+        this.a = context;
+    }
+
+    public String b() {
+        return this.c;
+    }
+
+    public Context c() {
+        return this.a;
+    }
+
+    public String d() {
+        return this.d;
+    }
+
+    public String e() {
+        return this.b;
+    }
+
+    public int f() {
+        return this.f1183i;
+    }
+
+    public boolean g() {
+        return this.f;
+    }
+
+    public boolean h() {
+        return this.f1182h;
+    }
+
+    public boolean i() {
+        return this.g;
+    }
+
+    public void a(String str) {
+        this.c = str;
+    }
+
+    public void b(String str) {
+        this.d = str;
+    }
+
+    public void c(String str) {
+        this.b = str;
+    }
+
+    public CampaignEx a() {
+        return this.e;
+    }
+
+    public void b(boolean z) {
+        this.f1182h = z;
+    }
+
+    public void c(boolean z) {
+        this.g = z;
+    }
+
+    public void a(CampaignEx campaignEx) {
+        this.e = campaignEx;
+    }
+
+    public void a(boolean z) {
+        this.f = z;
+    }
+
+    public void a(int i2) {
+        this.f1183i = i2;
+    }
+}
