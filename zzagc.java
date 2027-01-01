@@ -1,0 +1,25 @@
+package com.google.android.gms.internal.pal;
+
+import java.io.Serializable;
+
+/* JADX INFO: compiled from: r8-map-id-bd4a31892fbdbe939c4ebab33a50183a3f883141f91cae5a3481bba362052f54 */
+/* JADX INFO: loaded from: classes6.dex */
+public final class zzagc extends zzagf implements Serializable, zzagd {
+    public static final zzagc zza = new zzagc(0);
+
+    public zzagc(long j) {
+        super(j);
+    }
+
+    public static zzagc zza(long j) {
+        return j == 0 ? zza : new zzagc(j);
+    }
+
+    public static zzagc zzb(long j) {
+        return new zzagc(zzagg.zza(j, 3600000));
+    }
+
+    public static zzagc zzc(long j) {
+        return new zzagc(zzagg.zza(j, 1000));
+    }
+}

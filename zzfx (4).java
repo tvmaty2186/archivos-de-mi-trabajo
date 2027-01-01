@@ -1,0 +1,28 @@
+package com.google.android.gms.internal.pal;
+
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import org.json.JSONObject;
+
+/* JADX INFO: compiled from: r8-map-id-bd4a31892fbdbe939c4ebab33a50183a3f883141f91cae5a3481bba362052f54 */
+/* JADX INFO: loaded from: classes6.dex */
+final class zzfx extends zzgc {
+    public zzfx(int i2, String str, Integer num) {
+        super(1, str, num, null);
+    }
+
+    @Override // com.google.android.gms.internal.pal.zzgc
+    public final /* bridge */ /* synthetic */ Object zza(JSONObject jSONObject) {
+        return Integer.valueOf(jSONObject.optInt(zzl(), ((Integer) zzk()).intValue()));
+    }
+
+    @Override // com.google.android.gms.internal.pal.zzgc
+    public final /* bridge */ /* synthetic */ Object zzb(Bundle bundle) {
+        return bundle.containsKey("com.google.android.gms.ads.flag.".concat(zzl())) ? Integer.valueOf(bundle.getInt("com.google.android.gms.ads.flag.".concat(zzl()))) : (Integer) zzk();
+    }
+
+    @Override // com.google.android.gms.internal.pal.zzgc
+    public final /* bridge */ /* synthetic */ Object zzc(SharedPreferences sharedPreferences) {
+        return Integer.valueOf(sharedPreferences.getInt(zzl(), ((Integer) zzk()).intValue()));
+    }
+}

@@ -1,0 +1,80 @@
+package com.google.android.gms.internal.ads;
+
+import android.os.Bundle;
+import android.os.IInterface;
+import android.os.RemoteException;
+import androidx.annotation.Nullable;
+import defpackage.lp4;
+import java.util.List;
+
+/* JADX INFO: compiled from: r8-map-id-bd4a31892fbdbe939c4ebab33a50183a3f883141f91cae5a3481bba362052f54 */
+/* JADX INFO: loaded from: classes6.dex */
+public interface zzbox extends IInterface {
+    boolean zzA() throws RemoteException;
+
+    void zzB(@Nullable com.google.android.gms.ads.internal.client.zzdg zzdgVar) throws RemoteException;
+
+    void zzC(com.google.android.gms.ads.internal.client.zzdc zzdcVar) throws RemoteException;
+
+    void zzD() throws RemoteException;
+
+    void zzE() throws RemoteException;
+
+    zzbnd zzF() throws RemoteException;
+
+    boolean zzG() throws RemoteException;
+
+    com.google.android.gms.ads.internal.client.zzdx zzH() throws RemoteException;
+
+    void zzI(com.google.android.gms.ads.internal.client.zzdq zzdqVar) throws RemoteException;
+
+    void zzJ(Bundle bundle) throws RemoteException;
+
+    long zzK() throws RemoteException;
+
+    void zzL(long j) throws RemoteException;
+
+    String zze() throws RemoteException;
+
+    List zzf() throws RemoteException;
+
+    String zzg() throws RemoteException;
+
+    zzbng zzh() throws RemoteException;
+
+    String zzi() throws RemoteException;
+
+    String zzj() throws RemoteException;
+
+    double zzk() throws RemoteException;
+
+    String zzl() throws RemoteException;
+
+    String zzm() throws RemoteException;
+
+    com.google.android.gms.ads.internal.client.zzea zzn() throws RemoteException;
+
+    String zzo() throws RemoteException;
+
+    void zzp() throws RemoteException;
+
+    zzbmz zzq() throws RemoteException;
+
+    void zzr(Bundle bundle) throws RemoteException;
+
+    boolean zzs(Bundle bundle) throws RemoteException;
+
+    void zzt(Bundle bundle) throws RemoteException;
+
+    lp4 zzu() throws RemoteException;
+
+    lp4 zzv() throws RemoteException;
+
+    Bundle zzw() throws RemoteException;
+
+    void zzx(zzbou zzbouVar) throws RemoteException;
+
+    void zzy() throws RemoteException;
+
+    List zzz() throws RemoteException;
+}

@@ -1,0 +1,57 @@
+package com.google.android.gms.internal.ads;
+
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.Objects;
+
+/* JADX INFO: compiled from: r8-map-id-bd4a31892fbdbe939c4ebab33a50183a3f883141f91cae5a3481bba362052f54 */
+/* JADX INFO: loaded from: classes6.dex */
+class zzgxh extends zzhaf {
+    final /* synthetic */ zzgxr zza;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zzgxh(zzgxr zzgxrVar, Map map) {
+        super(map);
+        Objects.requireNonNull(zzgxrVar);
+        this.zza = zzgxrVar;
+    }
+
+    @Override // com.google.android.gms.internal.ads.zzhaf, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final void clear() {
+        zzgzu.zzb(iterator());
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean containsAll(Collection collection) {
+        return this.zzd.keySet().containsAll(collection);
+    }
+
+    @Override // java.util.AbstractSet, java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        return this == obj || this.zzd.keySet().equals(obj);
+    }
+
+    @Override // java.util.AbstractSet, java.util.Collection, java.util.Set
+    public final int hashCode() {
+        return this.zzd.keySet().hashCode();
+    }
+
+    @Override // com.google.android.gms.internal.ads.zzhaf, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        return new zzgxg(this, this.zzd.entrySet().iterator());
+    }
+
+    @Override // com.google.android.gms.internal.ads.zzhaf, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean remove(Object obj) {
+        Collection collection = (Collection) this.zzd.remove(obj);
+        if (collection == null) {
+            return false;
+        }
+        int size = collection.size();
+        collection.clear();
+        zzgxr zzgxrVar = this.zza;
+        zzgxrVar.zzq(zzgxrVar.zzp() - size);
+        return size > 0;
+    }
+}

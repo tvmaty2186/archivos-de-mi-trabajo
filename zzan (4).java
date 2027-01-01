@@ -1,0 +1,44 @@
+package com.google.android.gms.internal.auth;
+
+import android.os.RemoteException;
+import com.google.android.gms.auth.api.accounttransfer.DeviceMetaData;
+import com.google.android.gms.common.api.Status;
+
+/* JADX INFO: compiled from: r8-map-id-bd4a31892fbdbe939c4ebab33a50183a3f883141f91cae5a3481bba362052f54 */
+/* JADX INFO: loaded from: classes6.dex */
+public class zzan extends zzas {
+    @Override // com.google.android.gms.internal.auth.zzat
+    public void zzb(byte[] bArr) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // com.google.android.gms.internal.auth.zzat
+    public void zzc(DeviceMetaData deviceMetaData) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // com.google.android.gms.internal.auth.zzat
+    public void zzd(Status status) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // com.google.android.gms.internal.auth.zzat
+    public void zze() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // com.google.android.gms.internal.auth.zzat
+    public final void zzf(Status status, com.google.android.gms.auth.api.accounttransfer.zzw zzwVar) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // com.google.android.gms.internal.auth.zzat
+    public final void zzg(Status status, com.google.android.gms.auth.api.accounttransfer.zzo zzoVar) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // com.google.android.gms.internal.auth.zzat
+    public final void zzh(Status status) throws RemoteException {
+        throw new UnsupportedOperationException();
+    }
+}

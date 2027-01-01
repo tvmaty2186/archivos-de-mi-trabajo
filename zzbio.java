@@ -1,0 +1,45 @@
+package com.google.android.gms.internal.ads;
+
+import java.io.InputStream;
+
+/* JADX INFO: compiled from: r8-map-id-bd4a31892fbdbe939c4ebab33a50183a3f883141f91cae5a3481bba362052f54 */
+/* JADX INFO: loaded from: classes6.dex */
+public final class zzbio {
+    private final InputStream zza;
+    private final boolean zzb;
+    private final boolean zzc;
+    private final long zzd;
+    private final boolean zze;
+
+    private zzbio(InputStream inputStream, boolean z, boolean z2, long j, boolean z3) {
+        this.zza = inputStream;
+        this.zzb = z;
+        this.zzc = z2;
+        this.zzd = j;
+        this.zze = z3;
+    }
+
+    public static zzbio zza(InputStream inputStream, boolean z, boolean z2, long j, boolean z3) {
+        return new zzbio(inputStream, z, z2, j, z3);
+    }
+
+    public final InputStream zzb() {
+        return this.zza;
+    }
+
+    public final boolean zzc() {
+        return this.zzb;
+    }
+
+    public final boolean zzd() {
+        return this.zzc;
+    }
+
+    public final long zze() {
+        return this.zzd;
+    }
+
+    public final boolean zzf() {
+        return this.zze;
+    }
+}
