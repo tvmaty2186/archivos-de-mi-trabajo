@@ -1,0 +1,15 @@
+package io.reactivex.exceptions;
+
+/* JADX INFO: compiled from: r8-map-id-bd4a31892fbdbe939c4ebab33a50183a3f883141f91cae5a3481bba362052f54 */
+/* JADX INFO: loaded from: classes4.dex */
+public final class OnErrorNotImplementedException extends RuntimeException {
+    private static final long serialVersionUID = -6298857009889503852L;
+
+    public OnErrorNotImplementedException(Throwable th) {
+        this("The exception was not handled due to missing onError handler in the subscribe() method call. Further reading: https://github.com/ReactiveX/RxJava/wiki/Error-Handling | " + th, th);
+    }
+
+    public OnErrorNotImplementedException(String str, Throwable th) {
+        super(str, th == null ? new NullPointerException() : th);
+    }
+}

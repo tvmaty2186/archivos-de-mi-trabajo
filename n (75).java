@@ -1,0 +1,383 @@
+package com.mbridge.msdk.thrid.okio;
+
+import android.support.v4.media.session.PlaybackStateCompat;
+import defpackage.ho3;
+import defpackage.ij6;
+import defpackage.j2b;
+import defpackage.l2c;
+import defpackage.y02;
+import defpackage.zg0;
+import java.io.EOFException;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+
+/* JADX INFO: compiled from: r8-map-id-bd4a31892fbdbe939c4ebab33a50183a3f883141f91cae5a3481bba362052f54 */
+/* JADX INFO: loaded from: classes7.dex */
+final class n implements e {
+    public final c a = new c();
+    public final s b;
+    boolean c;
+
+    public n(s sVar) {
+        if (sVar != null) {
+            this.b = sVar;
+        } else {
+            j2b.o("source == null");
+            throw null;
+        }
+    }
+
+    public long a(byte b, long j, long j2) throws IOException {
+        if (this.c) {
+            j2b.h("closed");
+            return 0L;
+        }
+        if (j < 0 || j2 < j) {
+            StringBuilder sbR = ij6.r(j, "fromIndex=", " toIndex=");
+            sbR.append(j2);
+            throw new IllegalArgumentException(sbR.toString());
+        }
+        long jMax = j;
+        while (jMax < j2) {
+            byte b2 = b;
+            long j3 = j2;
+            long jA = this.a.a(b2, jMax, j3);
+            if (jA != -1) {
+                return jA;
+            }
+            c cVar = this.a;
+            long j4 = cVar.b;
+            if (j4 >= j3 || this.b.b(cVar, PlaybackStateCompat.ACTION_PLAY_FROM_URI) == -1) {
+                break;
+            }
+            jMax = Math.max(jMax, j4);
+            b = b2;
+            j2 = j3;
+        }
+        return -1L;
+    }
+
+    @Override // com.mbridge.msdk.thrid.okio.s
+    public long b(c cVar, long j) throws IOException {
+        if (cVar == null) {
+            zg0.p("sink == null");
+            return 0L;
+        }
+        if (j < 0) {
+            zg0.p(y02.i(j, "byteCount < 0: "));
+            return 0L;
+        }
+        if (this.c) {
+            j2b.h("closed");
+            return 0L;
+        }
+        c cVar2 = this.a;
+        if (cVar2.b == 0 && this.b.b(cVar2, PlaybackStateCompat.ACTION_PLAY_FROM_URI) == -1) {
+            return -1L;
+        }
+        return this.a.b(cVar, Math.min(j, this.a.b));
+    }
+
+    @Override // com.mbridge.msdk.thrid.okio.e
+    public byte[] c(long j) throws IOException {
+        e(j);
+        return this.a.c(j);
+    }
+
+    @Override // com.mbridge.msdk.thrid.okio.s, java.io.Closeable, java.lang.AutoCloseable
+    public void close() throws IOException {
+        if (this.c) {
+            return;
+        }
+        this.c = true;
+        this.b.close();
+        this.a.k();
+    }
+
+    @Override // com.mbridge.msdk.thrid.okio.e
+    public String d(long j) throws IOException {
+        if (j < 0) {
+            zg0.p(y02.i(j, "limit < 0: "));
+            return null;
+        }
+        long j2 = j == Long.MAX_VALUE ? Long.MAX_VALUE : j + 1;
+        long jA = a((byte) 10, 0L, j2);
+        if (jA != -1) {
+            return this.a.h(jA);
+        }
+        if (j2 < Long.MAX_VALUE && f(j2) && this.a.f(j2 - 1) == 13 && f(j2 + 1) && this.a.f(j2) == 10) {
+            return this.a.h(j2);
+        }
+        c cVar = new c();
+        c cVar2 = this.a;
+        cVar2.a(cVar, 0L, Math.min(32L, cVar2.size()));
+        zg0.m(Math.min(this.a.size(), j), cVar.o().g());
+        return null;
+    }
+
+    @Override // com.mbridge.msdk.thrid.okio.e
+    public int e() throws IOException {
+        e(4L);
+        return this.a.e();
+    }
+
+    public boolean f(long j) throws IOException {
+        c cVar;
+        if (j < 0) {
+            zg0.p(y02.i(j, "byteCount < 0: "));
+            return false;
+        }
+        if (this.c) {
+            j2b.h("closed");
+            return false;
+        }
+        do {
+            cVar = this.a;
+            if (cVar.b >= j) {
+                return true;
+            }
+        } while (this.b.b(cVar, PlaybackStateCompat.ACTION_PLAY_FROM_URI) != -1);
+        return false;
+    }
+
+    @Override // com.mbridge.msdk.thrid.okio.e
+    public short g() throws IOException {
+        e(2L);
+        return this.a.g();
+    }
+
+    @Override // com.mbridge.msdk.thrid.okio.e
+    public long i() throws IOException {
+        e(1L);
+        int i2 = 0;
+        while (true) {
+            int i3 = i2 + 1;
+            if (!f(i3)) {
+                break;
+            }
+            byte bF = this.a.f(i2);
+            if ((bF < 48 || bF > 57) && ((bF < 97 || bF > 102) && (bF < 65 || bF > 70))) {
+                if (i2 != 0) {
+                    break;
+                }
+                throw new NumberFormatException(String.format("Expected leading [0-9a-fA-F] character but was %#x", Byte.valueOf(bF)));
+            }
+            i2 = i3;
+        }
+        return this.a.i();
+    }
+
+    @Override // java.nio.channels.Channel
+    public boolean isOpen() {
+        return !this.c;
+    }
+
+    @Override // com.mbridge.msdk.thrid.okio.e
+    public InputStream j() {
+        return new a();
+    }
+
+    @Override // java.nio.channels.ReadableByteChannel
+    public int read(ByteBuffer byteBuffer) throws IOException {
+        c cVar = this.a;
+        if (cVar.b == 0 && this.b.b(cVar, PlaybackStateCompat.ACTION_PLAY_FROM_URI) == -1) {
+            return -1;
+        }
+        return this.a.read(byteBuffer);
+    }
+
+    @Override // com.mbridge.msdk.thrid.okio.e
+    public byte readByte() throws IOException {
+        e(1L);
+        return this.a.readByte();
+    }
+
+    @Override // com.mbridge.msdk.thrid.okio.e
+    public void readFully(byte[] bArr) throws IOException {
+        try {
+            e(bArr.length);
+            this.a.readFully(bArr);
+        } catch (EOFException e) {
+            int i2 = 0;
+            while (true) {
+                c cVar = this.a;
+                long j = cVar.b;
+                if (j <= 0) {
+                    throw e;
+                }
+                int i3 = cVar.read(bArr, i2, (int) j);
+                if (i3 == -1) {
+                    l2c.o();
+                    return;
+                }
+                i2 += i3;
+            }
+        }
+    }
+
+    @Override // com.mbridge.msdk.thrid.okio.e
+    public int readInt() throws IOException {
+        e(4L);
+        return this.a.readInt();
+    }
+
+    @Override // com.mbridge.msdk.thrid.okio.e
+    public short readShort() throws IOException {
+        e(2L);
+        return this.a.readShort();
+    }
+
+    @Override // com.mbridge.msdk.thrid.okio.e
+    public void skip(long j) throws IOException {
+        if (this.c) {
+            j2b.h("closed");
+            return;
+        }
+        while (j > 0) {
+            c cVar = this.a;
+            if (cVar.b == 0 && this.b.b(cVar, PlaybackStateCompat.ACTION_PLAY_FROM_URI) == -1) {
+                zg0.g();
+                return;
+            } else {
+                long jMin = Math.min(j, this.a.size());
+                this.a.skip(jMin);
+                j -= jMin;
+            }
+        }
+    }
+
+    public String toString() {
+        return "buffer(" + this.b + ")";
+    }
+
+    @Override // com.mbridge.msdk.thrid.okio.e
+    public String c() throws IOException {
+        return d(Long.MAX_VALUE);
+    }
+
+    @Override // com.mbridge.msdk.thrid.okio.e
+    public void e(long j) throws IOException {
+        if (f(j)) {
+            return;
+        }
+        zg0.g();
+    }
+
+    @Override // com.mbridge.msdk.thrid.okio.e
+    public boolean f() throws IOException {
+        if (!this.c) {
+            return this.a.f() && this.b.b(this.a, PlaybackStateCompat.ACTION_PLAY_FROM_URI) == -1;
+        }
+        j2b.h("closed");
+        return false;
+    }
+
+    /* JADX INFO: compiled from: r8-map-id-bd4a31892fbdbe939c4ebab33a50183a3f883141f91cae5a3481bba362052f54 */
+    public class a extends InputStream {
+        public a() {
+        }
+
+        @Override // java.io.InputStream
+        public int available() throws IOException {
+            n nVar = n.this;
+            if (!nVar.c) {
+                return (int) Math.min(nVar.a.b, 2147483647L);
+            }
+            ho3.h("closed");
+            return 0;
+        }
+
+        @Override // java.io.InputStream, java.io.Closeable, java.lang.AutoCloseable
+        public void close() throws IOException {
+            n.this.close();
+        }
+
+        @Override // java.io.InputStream
+        public int read(byte[] bArr, int i2, int i3) throws IOException {
+            if (n.this.c) {
+                ho3.h("closed");
+                return 0;
+            }
+            u.a(bArr.length, i2, i3);
+            n nVar = n.this;
+            c cVar = nVar.a;
+            if (cVar.b == 0 && nVar.b.b(cVar, PlaybackStateCompat.ACTION_PLAY_FROM_URI) == -1) {
+                return -1;
+            }
+            return n.this.a.read(bArr, i2, i3);
+        }
+
+        public String toString() {
+            return n.this + ".inputStream()";
+        }
+
+        @Override // java.io.InputStream
+        public int read() throws IOException {
+            n nVar = n.this;
+            if (!nVar.c) {
+                c cVar = nVar.a;
+                if (cVar.b == 0 && nVar.b.b(cVar, PlaybackStateCompat.ACTION_PLAY_FROM_URI) == -1) {
+                    return -1;
+                }
+                return n.this.a.readByte() & 255;
+            }
+            ho3.h("closed");
+            return 0;
+        }
+    }
+
+    @Override // com.mbridge.msdk.thrid.okio.e
+    public f b(long j) throws IOException {
+        e(j);
+        return this.a.b(j);
+    }
+
+    @Override // com.mbridge.msdk.thrid.okio.s
+    public t b() {
+        return this.b.b();
+    }
+
+    @Override // com.mbridge.msdk.thrid.okio.e
+    public String a(Charset charset) throws IOException {
+        if (charset != null) {
+            this.a.a(this.b);
+            return this.a.a(charset);
+        }
+        zg0.p("charset == null");
+        return null;
+    }
+
+    @Override // com.mbridge.msdk.thrid.okio.e
+    public long a(byte b) throws IOException {
+        return a(b, 0L, Long.MAX_VALUE);
+    }
+
+    @Override // com.mbridge.msdk.thrid.okio.e, com.mbridge.msdk.thrid.okio.d
+    public c a() {
+        return this.a;
+    }
+
+    @Override // com.mbridge.msdk.thrid.okio.e
+    public boolean a(long j, f fVar) throws IOException {
+        return a(j, fVar, 0, fVar.j());
+    }
+
+    public boolean a(long j, f fVar, int i2, int i3) throws IOException {
+        if (!this.c) {
+            if (j < 0 || i2 < 0 || i3 < 0 || fVar.j() - i2 < i3) {
+                return false;
+            }
+            for (int i4 = 0; i4 < i3; i4++) {
+                long j2 = ((long) i4) + j;
+                if (!f(1 + j2) || this.a.f(j2) != fVar.a(i2 + i4)) {
+                    return false;
+                }
+            }
+            return true;
+        }
+        j2b.h("closed");
+        return false;
+    }
+}
